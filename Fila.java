@@ -33,17 +33,17 @@ public class Fila<T> {
         return valor;
     }
 
-    // Consulta o primeiro elemento sem remover
+    // consulta o primeiro elemento sem remover
     public T peek() {
         return isEmpty() ? null : inicio.data;
     }
 
-    // Verifica se a fila está vazia
+    // verifica se a fila ta vazia
     public boolean isEmpty() {
         return inicio == null;
     }
 
-    // Exibe os elementos da fila
+    // mostra os elementos da fila
     public void exibe() {
         Node<T> atual = inicio;
         System.out.println("Elementos na fila:");

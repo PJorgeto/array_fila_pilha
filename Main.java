@@ -1,24 +1,22 @@
+import java.awt.*;
+import java.awt.image.BufferedImage;
+
 public class Main {
     public static void main(String[] args) {
-        MyArray<String> lista = new MyArray<>();
-        lista.add("Ângelo");
-        lista.add("Piovezan");
-        lista.add("Costa");
+        try {
+            BufferedImage imagem = Imagem.carregarImagem("gato2.png");
+            Coordenada pontoInicial = new Coordenada(10, 10);
 
-        System.out.println(lista.get(0));
-        System.out.println(lista.get(1));
-        System.out.println(lista.get(2));
+            FloodFill.preencherComPilha(imagem, pontoInicial, Color.BLUE);
+            Imagem.salvarImagem(imagem, "saida_pilha.png");
 
-        lista.set(1, "Jorgeto");
-        System.out.println(lista.get(0));
-        System.out.println(lista.get(1));
-        System.out.println(lista.get(2));
+            imagem = Imagem.carregarImagem("gato3.png");
+            FloodFill.preencherComFila(imagem, pontoInicial, Color.ORANGE);
+            Imagem.salvarImagem(imagem, "saida_fila.png");
 
-        lista.remove(1);
-        System.out.println(lista.get(0));
-        System.out.println(lista.get(1));
-
-
-
+            System.out.println("Imagens geradas com sucesso!");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

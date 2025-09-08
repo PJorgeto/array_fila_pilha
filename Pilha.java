@@ -6,14 +6,14 @@ public class Pilha<T> {
         topo = null;
     }
 
-    // Empilha um elemento
+    // empilha um elemento
     public void push(T valor) {
         Node<T> novo = new Node<>(valor);
         novo.previous = topo;
         topo = novo;
     }
 
-    // Desempilha o elemento do topo
+    // desempilha o elemento do topo
     public T pop() {
         if (isEmpty()) {
             throw new IllegalStateException("Pilha vazia");
@@ -23,17 +23,17 @@ public class Pilha<T> {
         return valor;
     }
 
-    // Consulta o topo sem remover
+    // consulta o topo
     public T peek() {
         return isEmpty() ? null : topo.data;
     }
 
-    // Verifica se a pilha está vazia
+    // verifica se a pilha ta vazia
     public boolean isEmpty() {
         return topo == null;
     }
 
-    // Exibe os elementos da pilha
+    // mostra os elementos da pilha
     public void exibe() {
         Node<T> atual = topo;
         System.out.println("Elementos na pilha:");
